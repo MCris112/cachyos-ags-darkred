@@ -9,11 +9,12 @@ window.clipboard-window {
   .clipboard-container {
     background-color: rgba(15, 17, 23, 0.96);
     backdrop-filter: blur(24px);
-    border: 1px solid rgba(59, 130, 246, 0.35); /* Sleek slate blue accent border */
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    /* Sleek slate blue accent border */
     border-radius: 16px;
     padding: 16px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
     min-width: 500px;
   }
 
@@ -26,14 +27,16 @@ window.clipboard-window {
     margin-bottom: 12px;
 
     &:focus-within {
-      border-color: rgba(59, 130, 246, 0.5); /* Blue glow on focus */
+      border-color: rgba(59, 130, 246, 0.5);
+      /* Blue glow on focus */
       box-shadow: 0 0 8px rgba(59, 130, 246, 0.25);
     }
   }
 
   .search-icon {
     font-size: 18px;
-    color: #3b82f6; /* Blue icon highlight */
+    color: #3b82f6;
+    /* Blue icon highlight */
     text-shadow: 0 0 4px rgba(59, 130, 246, 0.4);
     margin-right: 8px;
   }
@@ -64,9 +67,6 @@ window.clipboard-window {
       font-size: 13.5px;
       font-weight: 500;
       color: $text-light;
-      /* Truncate at 2 lines */
-      max-width-chars: 45;
-      ellipsize: 3;
       margin-right: 8px;
     }
 
@@ -77,12 +77,14 @@ window.clipboard-window {
       margin-top: 2px;
     }
 
-    &:hover, &:focus {
-      transform: translateX(4px); /* Smooth horizontal slide animation on focus/hover */
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.01) 100%);
+    &:hover,
+    &:focus {
+      transform: translateX(4px);
+      /* Smooth horizontal slide animation on focus/hover */
+      background: linear-gradient(to right, rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0.01));
       border-color: rgba(59, 130, 246, 0.35);
       outline: none;
-      
+
       image {
         color: #3b82f6;
       }
@@ -103,14 +105,11 @@ window.clipboard-window {
     border: 1px solid rgba(255, 255, 255, 0.08);
     background-color: rgba(0, 0, 0, 0.2);
     padding: 2px;
-    overflow: hidden;
-    margin-left: auto;
-    
+
     image {
-      -gtk-icon-size: 0px; /* Disable standard fallback icon size */
+      -gtk-icon-size: 0px;
+      /* Disable standard fallback icon size */
       margin: 0;
-      max-width: 80px;
-      max-height: 44px;
     }
   }
 }

@@ -22,8 +22,8 @@ function ClipboardItemRow({ id, content, onSelect, isFirst, setFirstRef, entryRe
     execAsync(["bash", "-c", `if [ ! -f "${cachePath}" ]; then cliphist decode ${id} > "${cachePath}"; fi`])
       .then(() => {
         try {
-          // Load and scale the image using GdkPixbuf
-          const pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(cachePath, 120, 68, true)
+          // Load and scale the image using GdkPixbuf to fit the preview slot
+          const pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(cachePath, 80, 44, true)
           setPixbuf(pb)
         } catch (e) {
           console.error("Failed to load GdkPixbuf for clipboard item " + id + ":", e)
@@ -72,6 +72,7 @@ function ClipboardItemRow({ id, content, onSelect, isFirst, setFirstRef, entryRe
             label={cleanedContent} 
             halign={Gtk.Align.START} 
             wrap={true}
+            max_width_chars={45}
             ellipsize={3} // End
           />
           <label 
@@ -81,7 +82,7 @@ function ClipboardItemRow({ id, content, onSelect, isFirst, setFirstRef, entryRe
           />
         </box>
         {isImage && (
-          <box class="clip-thumb-container">
+          <box class="clip-thumb-container" overflow={Gtk.Overflow.HIDDEN}>
             <Gtk.Image 
               $={self => {
                 createEffect(() => {

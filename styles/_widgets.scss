@@ -47,9 +47,27 @@
   }
 }
 
-/* ---------------- Clock (Center Pill) ---------------- */
-.clock {
-  background: linear-gradient(135deg, rgba(192, 38, 38, 0.22), rgba(136, 19, 55, 0.35));
+/* ---------------- Clock (Center Pill Button) & Calendar Popover ---------------- */
+.clock-widget {
+  background: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+
+  button {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.clock-btn-content {
+  background: linear-gradient(to bottom right, rgba(192, 38, 38, 0.22), rgba(136, 19, 55, 0.35));
   border: 1px solid rgba(192, 38, 38, 0.4);
   color: $text-light;
   font-weight: 600;
@@ -57,10 +75,132 @@
   border-radius: 10px;
   text-shadow: 0 0 6px rgba(192, 38, 38, 0.4);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background: linear-gradient(to bottom right, rgba(192, 38, 38, 0.35), rgba(136, 19, 55, 0.5));
+    border-color: rgba(192, 38, 38, 0.6);
+    box-shadow: 0 2px 10px rgba(192, 38, 38, 0.25);
+  }
+}
+
+.calendar-popover {
+  background: transparent;
+
+  > contents {
+    background-color: rgba(15, 16, 20, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(192, 38, 38, 0.35);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.calendar-popover-container {
+  min-width: 250px;
+}
+
+.popover-clock-large {
+  font-size: 24px;
+  font-weight: 700;
+  color: $text-light;
+  text-shadow: 0 0 8px rgba(192, 38, 38, 0.6);
+  font-family: monospace;
+}
+
+.popover-date-small {
+  font-size: 13px;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.calendar-divider {
+  min-height: 1px;
+  background-color: rgba(192, 38, 38, 0.25);
+  margin: 10px 0;
+}
+
+.calendar-header-box {
+  margin-bottom: 12px;
+  
+  .calendar-month-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: $text-light;
+  }
+  
+  .calendar-nav-btn {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #ef4444;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+    
+    &:hover {
+      background-color: rgba(192, 38, 38, 0.15);
+    }
+  }
+}
+
+.calendar-weekdays-row {
+  margin-bottom: 6px;
+  
+  label {
+    font-size: 11px;
+    font-weight: bold;
+    color: rgba(192, 38, 38, 0.7);
+    min-width: 32px;
+  }
+}
+
+button.calendar-day {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 16px;
+  padding: 0;
+  transition: all 0.15s ease;
+  
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-slate;
+  }
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    label {
+      color: $text-light;
+    }
+  }
+  
+  &.out-of-month {
+    label {
+      color: rgba(255, 255, 255, 0.15);
+    }
+  }
+  
+  &.today {
+    background-color: $accent-red;
+    box-shadow: 0 0 8px rgba(192, 38, 38, 0.8);
+    
+    label {
+      color: $text-light;
+      font-weight: bold;
+    }
+    
+    &:hover {
+      background-color: $accent-red-hover;
+    }
+  }
 }
 
 /* ---------------- Generic Widgets ---------------- */
-.network-widget, 
 .battery-widget {
   background-color: $bg-widget-glass;
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -78,16 +218,61 @@
   }
 }
 
-/* Volume widget - completely remove default GTK menubutton styles */
-menubutton.volume-widget {
+/* Network Widget - reset Gtk menubutton styles */
+.network-widget {
   background: transparent;
+  background-image: none;
   border: none;
   box-shadow: none;
   padding: 0;
   margin: 0;
 
-  > button {
+  button {
     background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.network-btn-content {
+  background-color: $bg-widget-glass;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 4px 10px;
+  color: $text-slate;
+  transition: all 0.2s ease-in-out;
+  margin: 0 2px;
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.12);
+    border-color: $border-red-hover;
+    color: $text-light;
+    box-shadow: 0 0 6px rgba(192, 38, 38, 0.15);
+  }
+}
+
+.network-bluetooth-icon {
+  font-size: 15px;
+  color: #ef4444; /* matching red glow */
+  margin-right: 6px;
+  text-shadow: 0 0 4px rgba(239, 68, 68, 0.3);
+}
+
+/* Volume widget - completely remove default GTK menubutton styles */
+.volume-widget {
+  background: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+
+  button {
+    background: transparent;
+    background-image: none;
     border: none;
     box-shadow: none;
     padding: 0;
@@ -253,7 +438,7 @@ menubutton.volume-widget {
     slider {
       background-color: $text-light;
       border: 1px solid $accent-red;
-      border-radius: 50%;
+      border-radius: 6px;
       min-height: 12px;
       min-width: 12px;
       margin: 0 -3px;
@@ -289,3 +474,140 @@ menubutton.volume-widget {
     }
   }
 }
+
+/* ---------------- Music Visualizer (GIF) ---------------- */
+.music-visualizer {
+  margin: 0;
+  padding: 0;
+
+  image {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.volume-popover-gif-container {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 6px;
+  min-height: 220px;
+}
+
+/* ---------------- Connections Popover ---------------- */
+.network-popover {
+  background: transparent;
+
+  > contents {
+    background-color: rgba(15, 16, 20, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(192, 38, 38, 0.35);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.network-popover-container {
+  min-width: 260px;
+}
+
+.network-popover-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: $text-light;
+  text-shadow: 0 0 8px rgba(192, 38, 38, 0.4);
+}
+
+.network-popover-divider {
+  min-height: 1px;
+  background-color: rgba(192, 38, 38, 0.25);
+  margin: 6px 0;
+}
+
+.network-section {
+  padding: 4px 0;
+}
+
+.network-section-icon {
+  font-size: 18px;
+  color: #ef4444;
+  text-shadow: 0 0 4px rgba(239, 68, 68, 0.4);
+  margin-right: 12px;
+}
+
+.network-section-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: $text-light;
+}
+
+.network-section-subtitle {
+  font-size: 11.5px;
+  color: #a1a1aa;
+}
+
+button.popover-toggle-btn {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 4px 14px;
+  box-shadow: none;
+  transition: all 0.2s ease-in-out;
+
+  label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #a1a1aa;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  &.active {
+    background-color: $accent-red;
+    border-color: $accent-red-hover;
+    box-shadow: 0 0 8px rgba(192, 38, 38, 0.6);
+
+    label {
+      color: $text-light;
+    }
+
+    &:hover {
+      background-color: $accent-red-hover;
+    }
+  }
+}
+
+button.network-settings-btn {
+  background-color: rgba(192, 38, 38, 0.1);
+  border: 1px solid rgba(192, 38, 38, 0.25);
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin-top: 8px;
+  box-shadow: none;
+  transition: all 0.18s ease-in-out;
+
+  .settings-btn-icon {
+    font-size: 13px;
+    color: #ef4444;
+    text-shadow: 0 0 4px rgba(239, 68, 68, 0.3);
+  }
+
+  .settings-btn-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-slate;
+  }
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.3);
+    border-color: $accent-red-hover;
+    
+    .settings-btn-text {
+      color: $text-light;
+    }
+  }
+}
+
