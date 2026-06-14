@@ -1,0 +1,291 @@
+/* Styles for Individual Status Bar Widgets */
+@use "variables" as *;
+
+/* ---------------- Workspaces ---------------- */
+.workspaces {
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 2px 6px;
+  margin: 0 4px;
+}
+
+.workspace-btn {
+  padding: 6px;
+  margin: 0 2px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  .workspace-dot {
+    min-height: 8px;
+    min-width: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.25);
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  &.active .workspace-dot {
+    min-width: 22px;
+    background-color: $accent-red;
+    box-shadow: 0 0 8px rgba(192, 38, 38, 0.8);
+  }
+
+  &.occupied .workspace-dot {
+    background-color: rgba(192, 38, 38, 0.6);
+  }
+
+  &:hover .workspace-dot {
+    background-color: rgba(255, 255, 255, 0.65);
+    min-height: 9px;
+    min-width: 9px;
+  }
+
+  &.active:hover .workspace-dot {
+    background-color: $accent-red-hover;
+    min-width: 24px;
+  }
+}
+
+/* ---------------- Clock (Center Pill) ---------------- */
+.clock {
+  background: linear-gradient(135deg, rgba(192, 38, 38, 0.22), rgba(136, 19, 55, 0.35));
+  border: 1px solid rgba(192, 38, 38, 0.4);
+  color: $text-light;
+  font-weight: 600;
+  padding: 5px 16px;
+  border-radius: 10px;
+  text-shadow: 0 0 6px rgba(192, 38, 38, 0.4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------------- Generic Widgets ---------------- */
+.network-widget, 
+.battery-widget {
+  background-color: $bg-widget-glass;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 4px 10px;
+  color: $text-slate;
+  transition: all 0.2s ease-in-out;
+  margin: 0 2px;
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.12);
+    border-color: $border-red-hover;
+    color: $text-light;
+    box-shadow: 0 0 6px rgba(192, 38, 38, 0.15);
+  }
+}
+
+/* Volume widget - completely remove default GTK menubutton styles */
+menubutton.volume-widget {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+
+  > button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* Apply the status bar button design to the content container inside menubutton */
+.volume-btn-content {
+  background-color: $bg-widget-glass;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 4px 10px;
+  color: $text-slate;
+  transition: all 0.2s ease-in-out;
+  margin: 0 2px;
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.12);
+    border-color: $border-red-hover;
+    color: $text-light;
+    box-shadow: 0 0 6px rgba(192, 38, 38, 0.15);
+  }
+}
+
+.volume-icon, 
+.network-icon, 
+.battery-icon {
+  font-size: 15px;
+  color: #ef4444; /* Glowing crimson-red icon accent */
+  margin-right: 6px;
+  text-shadow: 0 0 4px rgba(239, 68, 68, 0.3);
+}
+
+.volume-text, 
+.network-text, 
+.battery-text {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.volume-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Battery Specific States */
+.battery-widget.charging {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+
+  .battery-icon {
+    color: #10b981;
+    text-shadow: 0 0 4px rgba(16, 185, 129, 0.3);
+  }
+}
+
+.battery-widget.low {
+  background-color: rgba(220, 38, 38, 0.25);
+  border-color: rgba(220, 38, 38, 0.6);
+  animation: pulse 1.5s infinite alternate;
+
+  .battery-icon {
+    color: #f87171;
+    text-shadow: 0 0 6px rgba(248, 113, 113, 0.6);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 2px rgba(220, 38, 38, 0.2);
+  }
+  to {
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.6);
+  }
+}
+
+/* ---------------- System Tray ---------------- */
+.system-tray {
+  background-color: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 3px 6px;
+}
+
+.tray-item {
+  margin: 0 3px;
+  padding: 3px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.2);
+  }
+
+  image {
+    -gtk-icon-size: 15px;
+  }
+}
+
+/* ---------------- Volume Popover Dropdown ---------------- */
+.volume-popover {
+  background: transparent;
+
+  > contents {
+    background-color: rgba(15, 16, 20, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(192, 38, 38, 0.35);
+    border-radius: 12px;
+    padding: 12px 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .volume-popover-container {
+    min-width: 60px;
+  }
+
+  .volume-popover-mute-btn {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 6px;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(192, 38, 38, 0.2);
+    }
+    
+    .volume-icon {
+      margin-right: 0;
+      font-size: 16px;
+    }
+  }
+
+  .volume-text {
+    font-size: 12px;
+    font-weight: bold;
+    color: $text-slate;
+    margin-bottom: 2px;
+  }
+
+  /* GTK Scale (Vertical Slider) Theme */
+  scale.vertical {
+    min-height: 120px;
+    margin: 8px 0;
+
+    trough {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      min-width: 6px;
+    }
+    highlight {
+      background-color: $accent-red;
+      border-radius: 3px;
+    }
+    slider {
+      background-color: $text-light;
+      border: 1px solid $accent-red;
+      border-radius: 50%;
+      min-height: 12px;
+      min-width: 12px;
+      margin: 0 -3px;
+      transition: transform 0.15s ease;
+
+      &:hover {
+        transform: scale(1.25);
+        background-color: $accent-red-hover;
+      }
+    }
+  }
+
+  /* Advanced Audio Mixer Button */
+  .advanced-mixer-btn {
+    background-color: rgba(192, 38, 38, 0.15);
+    border: 1px solid rgba(192, 38, 38, 0.3);
+    border-radius: 8px;
+    padding: 8px;
+    margin-top: 4px;
+    box-shadow: none;
+    transition: all 0.18s ease-in-out;
+
+    .mixer-icon {
+      font-size: 16px;
+      color: #ef4444;
+      text-shadow: 0 0 4px rgba(239, 68, 68, 0.3);
+      margin-right: 0;
+    }
+
+    &:hover {
+      background-color: rgba(192, 38, 38, 0.35);
+      border-color: $accent-red-hover;
+    }
+  }
+}

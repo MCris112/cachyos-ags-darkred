@@ -1,0 +1,84 @@
+/* Power Menu Button and Dropdown Styles */
+@use "variables" as *;
+
+.powermenu-btn {
+  background: linear-gradient(135deg, rgba(192, 38, 38, 0.35), rgba(153, 27, 27, 0.5));
+  border: 1px solid rgba(192, 38, 38, 0.5);
+  color: $text-light;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: none;
+
+  &:hover {
+    background: $accent-red;
+    border-color: $accent-red-hover;
+    box-shadow: 0 0 10px rgba(192, 38, 38, 0.5);
+  }
+}
+
+window.powermenu {
+  background-color: transparent;
+  color: $text-slate;
+  font-family: $font-family;
+  
+  .powermenu-container {
+    background-color: rgba(15, 16, 20, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(192, 38, 38, 0.35);
+    border-radius: 14px;
+    padding: 8px;
+    margin-top: 5px;
+    margin-right: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    min-width: 140px;
+  }
+
+  .power-btn {
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 2px 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: all 0.18s ease-in-out;
+
+    .power-icon {
+      font-size: 16px;
+      color: #cbd5e1;
+    }
+
+    .power-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    &:hover {
+      transform: translateX(2px);
+      
+      .power-icon,
+      .power-label {
+        color: $text-light;
+      }
+    }
+
+    &.shutdown:hover {
+      background-color: $accent-red-dark;
+    }
+
+    &.reboot:hover {
+      background-color: #c2410c;
+    }
+
+    &.suspend:hover {
+      background-color: #1d4ed8;
+    }
+
+    &.logout:hover {
+      background-color: #047857;
+    }
+  }
+}

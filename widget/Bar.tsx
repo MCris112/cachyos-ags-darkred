@@ -1,10 +1,15 @@
 import app from "ags/gtk4/app"
 import { Astal, Gtk, Gdk } from "ags/gtk4"
-import { execAsync } from "ags/process"
-import { createPoll } from "ags/time"
+import Workspaces from "./Workspaces"
+import ClientTitle from "./ClientTitle"
+import Clock from "./Clock"
+import Volume from "./Volume"
+import NetworkIndicator from "./Network"
+import BatteryIndicator from "./Battery"
+import SysTray from "./SysTray"
+import { PowerMenu } from "./PowerMenu"
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
-  const time = createPoll("", 1000, "date")
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
 
   return (
@@ -18,21 +23,22 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       application={app}
     >
       <centerbox cssName="centerbox">
-        <button
-          $type="start"
-          onClicked={() => execAsync("echo hello").then(console.log)}
-          hexpand
-          halign={Gtk.Align.CENTER}
-        >
-          <label label="Welcome to AGS!" />
-        </button>
-        <box $type="center" />
-        <menubutton $type="end" hexpand halign={Gtk.Align.CENTER}>
-          <label label={time} />
-          <popover>
-            <Gtk.Calendar />
-          </popover>
-        </menubutton>
+        <box $type="start" class="start-container">
+          <Workspaces />
+          <ClientTitle />
+        </box>
+        
+        <box $type="center" class="center-container">
+          <Clock />
+        </box>
+        
+        <box $type="end" class="end-container">
+          <SysTray />
+          <NetworkIndicator />
+          <Volume />
+          <BatteryIndicator />
+          <PowerMenu />
+        </box>
       </centerbox>
     </window>
   )

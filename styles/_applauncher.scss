@@ -1,0 +1,96 @@
+/* App Launcher Styles */
+@use "variables" as *;
+
+window.applauncher-window {
+  background-color: transparent;
+  color: $text-slate;
+  font-family: $font-family;
+  
+  .applauncher-container {
+    background-color: rgba(15, 16, 20, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(192, 38, 38, 0.35);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    min-width: 460px;
+  }
+
+  /* Search Box Panel */
+  .search-box {
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+
+    &:focus-within {
+      border-color: rgba(192, 38, 38, 0.5);
+      box-shadow: 0 0 8px rgba(192, 38, 38, 0.25);
+    }
+  }
+
+  .search-icon {
+    font-size: 18px;
+    color: #ef4444;
+    text-shadow: 0 0 4px rgba(239, 68, 68, 0.4);
+    margin-right: 8px;
+  }
+
+  /* GtkEntry interior */
+  entry {
+    color: $text-light;
+    font-size: 14px;
+    caret-color: #ef4444;
+  }
+
+  /* Results Scroller */
+  .results-scroll {
+    margin-top: 4px;
+  }
+
+  /* List Items */
+  .app-item {
+    background: transparent;
+    border: 1px solid transparent; /* Prevents shifting text on hover border changes */
+    box-shadow: none;
+    outline: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin: 2px 0;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    image {
+      -gtk-icon-size: 32px;
+      margin-right: 12px;
+    }
+
+    .app-name {
+      font-size: 13.5px;
+      font-weight: bold;
+      color: $text-light;
+    }
+
+    .app-description {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    &:hover, &:focus {
+      transform: translateX(6px); /* Smooth horizontal slide animation on hover/focus */
+      background: linear-gradient(90deg, rgba(192, 38, 38, 0.16) 0%, rgba(192, 38, 38, 0.02) 100%);
+      border-color: rgba(192, 38, 38, 0.35);
+      outline: none;
+      
+      .app-name {
+        color: #ffffff;
+        text-shadow: 0 0 6px rgba(192, 38, 38, 0.4);
+      }
+
+      .app-description {
+        color: #cbd5e1;
+      }
+    }
+  }
+}
