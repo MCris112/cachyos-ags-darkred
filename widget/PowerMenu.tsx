@@ -16,27 +16,40 @@ export function PowerMenu() {
 
 // The popup window
 export function PowerMenuWindow() {
-  const { TOP, RIGHT } = Astal.WindowAnchor
-  
+  let firstBtnRef: Gtk.Button | null = null
+
   return (
     <window
       name="powermenu"
       visible={false}
-      anchor={TOP | RIGHT}
+      keymode={Astal.Keymode.EXCLUSIVE}
+      anchor={Astal.WindowAnchor.NONE}
       class="powermenu-window"
       application={app}
+      $={self => {
+        // Focus the first button when window opens
+        self.connect("notify::visible", () => {
+          if (self.visible) {
+            firstBtnRef?.grab_focus()
+          }
+        })
+
+        // Dismiss the window when pressing Escape key
+        const keyController = new Gtk.EventControllerKey()
+        keyController.connect("key-pressed", (_, keyval) => {
+          if (keyval === 65307) { // Escape
+            self.visible = false
+            return true
+          }
+          return false
+        })
+        self.add_controller(keyController)
+      }}
     >
       <box 
-        orientation={Gtk.Orientation.VERTICAL}
+        orientation={Gtk.Orientation.HORIZONTAL}
         class="powermenu-container"
-        $={self => {
-          const motion = new Gtk.EventControllerMotion()
-          motion.connect("leave", () => {
-            const win = app.get_window("powermenu")
-            if (win) win.visible = false
-          })
-          self.add_controller(motion)
-        }}
+        spacing={16}
       >
         <button
           class="power-btn shutdown"
@@ -45,12 +58,25 @@ export function PowerMenuWindow() {
             if (win) win.visible = false
             execAsync("systemctl poweroff")
           }}
+          $={self => {
+            firstBtnRef = self
+            const btnController = new Gtk.EventControllerKey()
+            btnController.connect("key-pressed", (_, keyval) => {
+              if (keyval === 65363) { // Right Arrow
+                self.get_next_sibling()?.grab_focus()
+                return true
+              }
+              return false
+            })
+            self.add_controller(btnController)
+          }}
         >
-          <box>
+          <box orientation={Gtk.Orientation.VERTICAL} spacing={10} halign={Gtk.Align.CENTER}>
             <label label="󰐥" class="power-icon" />
             <label label="Shutdown" class="power-label" />
           </box>
         </button>
+
         <button
           class="power-btn reboot"
           onClicked={() => {
@@ -58,12 +84,27 @@ export function PowerMenuWindow() {
             if (win) win.visible = false
             execAsync("systemctl reboot")
           }}
+          $={self => {
+            const btnController = new Gtk.EventControllerKey()
+            btnController.connect("key-pressed", (_, keyval) => {
+              if (keyval === 65363) { // Right Arrow
+                self.get_next_sibling()?.grab_focus()
+                return true
+              } else if (keyval === 65361) { // Left Arrow
+                self.get_prev_sibling()?.grab_focus()
+                return true
+              }
+              return false
+            })
+            self.add_controller(btnController)
+          }}
         >
-          <box>
+          <box orientation={Gtk.Orientation.VERTICAL} spacing={10} halign={Gtk.Align.CENTER}>
             <label label="󰜉" class="power-icon" />
             <label label="Reboot" class="power-label" />
           </box>
         </button>
+
         <button
           class="power-btn suspend"
           onClicked={() => {
@@ -71,12 +112,27 @@ export function PowerMenuWindow() {
             if (win) win.visible = false
             execAsync("systemctl suspend")
           }}
+          $={self => {
+            const btnController = new Gtk.EventControllerKey()
+            btnController.connect("key-pressed", (_, keyval) => {
+              if (keyval === 65363) { // Right Arrow
+                self.get_next_sibling()?.grab_focus()
+                return true
+              } else if (keyval === 65361) { // Left Arrow
+                self.get_prev_sibling()?.grab_focus()
+                return true
+              }
+              return false
+            })
+            self.add_controller(btnController)
+          }}
         >
-          <box>
+          <box orientation={Gtk.Orientation.VERTICAL} spacing={10} halign={Gtk.Align.CENTER}>
             <label label="󰤄" class="power-icon" />
             <label label="Suspend" class="power-label" />
           </box>
         </button>
+
         <button
           class="power-btn logout"
           onClicked={() => {
@@ -88,8 +144,19 @@ export function PowerMenuWindow() {
               })
             })
           }}
+          $={self => {
+            const btnController = new Gtk.EventControllerKey()
+            btnController.connect("key-pressed", (_, keyval) => {
+              if (keyval === 65361) { // Left Arrow
+                self.get_prev_sibling()?.grab_focus()
+                return true
+              }
+              return false
+            })
+            self.add_controller(btnController)
+          }}
         >
-          <box>
+          <box orientation={Gtk.Orientation.VERTICAL} spacing={10} halign={Gtk.Align.CENTER}>
             <label label="󰍃" class="power-icon" />
             <label label="Log Out" class="power-label" />
           </box>

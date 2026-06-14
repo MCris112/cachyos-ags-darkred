@@ -29,9 +29,9 @@ export default function DevLauncher() {
     },
     {
       name: "PhpStorm",
-      icon: "jetbrains-phpstorm",
+      icon: "/opt/phpstorm/bin/phpstorm.svg",
       description: "PHP & Web IDE",
-      cmd: "gtk-launch jetbrains-phpstorm",
+      cmd: "/opt/phpstorm/bin/phpstorm",
     },
     {
       name: "Meld Diff Tool",
@@ -44,6 +44,12 @@ export default function DevLauncher() {
       icon: "kitty",
       description: "GPU accelerated terminal emulator",
       cmd: "gtk-launch kitty",
+    },
+    {
+      name: "Brave Browser",
+      icon: "brave-browser",
+      description: "Web browser environment",
+      cmd: "gtk-launch brave-browser",
     },
   ]
 
@@ -116,7 +122,10 @@ export default function DevLauncher() {
                 }}
               >
                 <box spacing={14} valign={Gtk.Align.CENTER}>
-                  <Gtk.Image icon_name={item.icon} />
+                  <Gtk.Image
+                    icon_name={!item.icon.startsWith("/") ? item.icon : undefined}
+                    file={item.icon.startsWith("/") ? item.icon : undefined}
+                  />
                   <box orientation={Gtk.Orientation.VERTICAL} spacing={2}>
                     <label class="dev-app-name" label={item.name} halign={Gtk.Align.START} />
                     <label class="dev-app-desc" label={item.description} halign={Gtk.Align.START} />
