@@ -63,17 +63,22 @@ To make the widgets accessible via keyboard shortcuts in your window manager (e.
 ### Hyprland Config (`~/.config/hypr/hyprland.conf`)
 
 ```ini
-# Toggle App Launcher
-bind = SUPER, D, exec, ags toggle applauncher
 
-# Toggle Developer HUD & Launcher
-bind = SUPER, space, exec, ags toggle devlauncher
+-- Requires playerctl
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86PowerOff",   hl.dsp.exec_cmd("ags toggle powermenu"), { locked = true })
 
-# Toggle Clipboard History Manager
-bind = SUPER SHIFT, V, exec, ags toggle clipboard
+-- Toggle my custom launcher from ags:
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("ags toggle applauncher"))
+hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("ags toggle devlauncher"))
+-- Reload AGS instantly
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("ags quit; ags run"))
 
-# Toggle Power Actions Dialog
-bind = SUPER, Escape, exec, ags toggle powermenu
+-- Historial con widget nativo en AGS
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("ags toggle clipboard"))
 ```
 
 ---
