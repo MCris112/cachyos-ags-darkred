@@ -5,6 +5,7 @@ import { PowerMenuWindow } from "./widget/PowerMenu"
 import AppLauncher from "./widget/AppLauncher"
 import DevLauncher from "./widget/DevLauncher"
 import Clipboard from "./widget/Clipboard"
+import BluetoothPanel from "./widget/Bluetooth"
 import { createState } from "ags"
 
 app.start({
@@ -19,5 +20,6 @@ app.start({
     AppLauncher()
     DevLauncher()
     Clipboard()
+    BluetoothPanel()
   },
 })

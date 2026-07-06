@@ -336,20 +336,11 @@ button.calendar-day {
 .battery-widget.low {
   background-color: rgba(220, 38, 38, 0.25);
   border-color: rgba(220, 38, 38, 0.6);
-  animation: pulse 1.5s infinite alternate;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.5);
 
   .battery-icon {
     color: #f87171;
     text-shadow: 0 0 6px rgba(248, 113, 113, 0.6);
-  }
-}
-
-@keyframes pulse {
-  from {
-    box-shadow: 0 0 2px rgba(220, 38, 38, 0.2);
-  }
-  to {
-    box-shadow: 0 0 8px rgba(220, 38, 38, 0.6);
   }
 }
 
@@ -611,3 +602,313 @@ button.network-settings-btn {
   }
 }
 
+/* ------------------------------------------------------------
+   Bluetooth Bar Button
+------------------------------------------------------------ */
+
+/* Reset default GTK button chrome */
+button.bt-bar-btn {
+  background: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 2px;
+}
+
+.bt-bar-btn-content {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.35);
+  padding: 4px 8px;
+  border-radius: 10px;
+  background-color: $bg-widget-glass;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease-in-out;
+  text-shadow: none;
+
+  &.active {
+    color: #ef4444;
+    text-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+    background-color: rgba(192, 38, 38, 0.12);
+    border-color: $border-red-hover;
+  }
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.15);
+    border-color: $border-red-hover;
+    color: $text-light;
+    box-shadow: 0 0 6px rgba(192, 38, 38, 0.15);
+  }
+}
+
+/* ------------------------------------------------------------
+   Bluetooth Panel Window
+------------------------------------------------------------ */
+
+window.bt-panel-window {
+  background-color: transparent;
+  color: $text-slate;
+  font-family: $font-family;
+
+  .bt-panel-container {
+    background-color: rgba(15, 16, 20, 0.96);
+    border: 1px solid rgba(192, 38, 38, 0.35);
+    border-radius: 16px;
+    padding: 18px 16px 16px;
+    min-width: 320px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+}
+
+/* -- Header -- */
+.bt-header {
+  margin-bottom: 4px;
+}
+
+.bt-header-icon {
+  font-size: 20px;
+  color: #ef4444;
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.bt-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: $text-light;
+  text-shadow: 0 0 8px rgba(192, 38, 38, 0.35);
+}
+
+/* Animated scanning pulse dot */
+.bt-scan-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 4px;
+  background-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+  /* No @keyframes - GTK4 CSS doesn't support it; static glow is fine */
+}
+
+/* Scan button */
+button.bt-scan-btn {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 4px 10px;
+  box-shadow: none;
+  transition: all 0.2s ease-in-out;
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a1a1aa;
+  }
+
+  .bt-scan-icon {
+    font-size: 13px;
+    color: #a1a1aa;
+  }
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.15);
+    border-color: $border-red-hover;
+
+    label, .bt-scan-icon { color: $text-light; }
+  }
+
+  &.scanning {
+    background-color: rgba(192, 38, 38, 0.18);
+    border-color: rgba(192, 38, 38, 0.5);
+    box-shadow: 0 0 8px rgba(192, 38, 38, 0.45);
+
+    label, .bt-scan-icon { color: #ef4444; }
+  }
+}
+
+/* Power toggle button */
+button.bt-power-btn {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 4px 14px;
+  box-shadow: none;
+  transition: all 0.2s ease-in-out;
+
+  label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #a1a1aa;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  &.on {
+    background-color: $accent-red;
+    border-color: $accent-red-hover;
+    box-shadow: 0 0 8px rgba(192, 38, 38, 0.6);
+
+    label { color: $text-light; }
+
+    &:hover { background-color: $accent-red-hover; }
+  }
+}
+
+/* -- Divider -- */
+.bt-divider {
+  min-height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(192, 38, 38, 0.35) 20%,
+    rgba(192, 38, 38, 0.35) 80%,
+    transparent
+  );
+  margin: 10px 0;
+}
+
+/* -- Section labels -- */
+.bt-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(192, 38, 38, 0.7);
+  margin-bottom: 4px;
+  margin-left: 2px;
+}
+
+/* -- Device row -- */
+.bt-device-row {
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(192, 38, 38, 0.08);
+    border-color: rgba(192, 38, 38, 0.2);
+  }
+}
+
+.bt-device-icon {
+  font-size: 18px;
+  color: #ef4444;
+  text-shadow: 0 0 5px rgba(239, 68, 68, 0.35);
+  min-width: 24px;
+}
+
+.bt-device-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-light;
+}
+
+.bt-device-battery-icon {
+  font-size: 11px;
+  color: #10b981;
+  margin-right: 0;
+}
+
+.bt-device-battery-text {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+/* Status badge */
+.bt-badge {
+  font-size: 16px;
+  color: transparent;
+  min-width: 20px;
+
+  &.connected {
+    color: #ef4444;
+    text-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+  }
+
+  &.paired {
+    color: #a1a1aa;
+  }
+}
+
+/* -- Action buttons -- */
+button.bt-action-btn {
+  border-radius: 8px;
+  padding: 4px 12px;
+  box-shadow: none;
+  transition: all 0.18s ease-in-out;
+
+  label {
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  &.connect {
+    background-color: rgba(192, 38, 38, 0.15);
+    border: 1px solid rgba(192, 38, 38, 0.3);
+
+    label { color: #ef4444; }
+
+    &:hover {
+      background-color: rgba(192, 38, 38, 0.35);
+      border-color: $accent-red-hover;
+      label { color: $text-light; }
+    }
+  }
+
+  &.disconnect {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    label { color: #a1a1aa; }
+
+    &:hover {
+      background-color: rgba(220, 38, 38, 0.2);
+      border-color: rgba(220, 38, 38, 0.4);
+      label { color: #f87171; }
+    }
+  }
+
+  &.pair {
+    background-color: rgba(192, 38, 38, 0.08);
+    border: 1px solid rgba(192, 38, 38, 0.2);
+
+    label { color: #a1a1aa; }
+
+    &:hover {
+      background-color: rgba(192, 38, 38, 0.25);
+      border-color: $accent-red-hover;
+      label { color: $text-light; }
+    }
+  }
+}
+
+/* -- Empty / powered-off state -- */
+.bt-empty-state {
+  padding: 24px 0 8px;
+  min-height: 100px;
+}
+
+.bt-empty-icon {
+  font-size: 36px;
+  color: rgba(192, 38, 38, 0.35);
+}
+
+.bt-empty-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #52525b;
+}
+
+.bt-empty-hint {
+  font-size: 11.5px;
+  color: #3f3f46;
+}
+
+.bt-no-adapter {
+  font-size: 13px;
+  color: #52525b;
+  padding: 16px;
+}

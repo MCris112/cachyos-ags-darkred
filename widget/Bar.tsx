@@ -8,6 +8,7 @@ import NetworkIndicator from "./Network"
 import BatteryIndicator from "./Battery"
 import SysTray from "./SysTray"
 import { PowerMenu } from "./PowerMenu"
+import { BluetoothButton } from "./Bluetooth"
 import Hyprland from "gi://AstalHyprland"
 import { createState, createComputed } from "ags"
 
@@ -82,6 +83,7 @@ export default function Bar(
         
         <box $type="end" class="end-container">
           <SysTray />
+          <BluetoothButton />
           <NetworkIndicator />
           <Volume />
           <BatteryIndicator />

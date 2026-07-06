@@ -1,13 +1,10 @@
 import Network from "gi://AstalNetwork"
-import Bluetooth from "gi://AstalBluetooth"
 import { createBinding, createComputed } from "ags"
-import { execAsync } from "ags/process"
 import { Gtk } from "ags/gtk4"
 
 export default function NetworkIndicator() {
   const net = Network.get_default()
-  const bt = Bluetooth.Bluetooth.get_default()
-  
+
   if (!net) {
     return (
       <box class="network-widget">
@@ -57,25 +54,6 @@ export default function NetworkIndicator() {
     return "Disconnected"
   })
 
-  // Bluetooth details
-  const btEnabled = bt ? createBinding(bt, "is_powered") : null
-  const btConnected = bt ? createBinding(bt, "is_connected") : null
-  const btConnectedCount = bt ? createComputed(() => {
-    if (!bt.devices) return 0
-    return bt.devices.filter(d => d.connected).length
-  }) : null
-
-  const btBarIcon = btEnabled ? createComputed(() => {
-    if (!btEnabled()) return ""
-    return btConnected() ? "󰂱" : "󰂯"
-  }) : null
-
-  const btStatusText = btEnabled ? createComputed(() => {
-    if (!btEnabled()) return "Disabled"
-    const count = btConnectedCount ? btConnectedCount() : 0
-    return count > 0 ? `${count} Connected` : "Enabled"
-  }) : null
-
   const wifiStatusText = wifiEnabled ? createComputed(() => {
     if (!wifiEnabled()) return "Disabled"
     const ssid = wifiSsid ? wifiSsid() : ""
@@ -86,13 +64,6 @@ export default function NetworkIndicator() {
     <menubutton class="network-widget">
       <box class="network-btn-content" spacing={6} valign={Gtk.Align.CENTER}>
         <label class="network-icon" label={netIcon} />
-        {btBarIcon && (
-          <label 
-            class="network-bluetooth-icon" 
-            label={btBarIcon} 
-            visible={createComputed(() => btEnabled() === true)} 
-          />
-        )}
         <label class="network-text" label={netText} />
       </box>
 
@@ -126,41 +97,6 @@ export default function NetworkIndicator() {
                 <box spacing={6} halign={Gtk.Align.CENTER}>
                   <label label="󰓂" class="settings-btn-icon" />
                   <label label="Network Manager" class="settings-btn-text" />
-                </box>
-              </button>
-            </box>
-          )}
-
-          {/* Bluetooth Column */}
-          {bt && (
-            <box orientation={Gtk.Orientation.VERTICAL} spacing={6} class="network-section">
-              <box class="network-popover-divider" />
-              
-              <box orientation={Gtk.Orientation.HORIZONTAL} valign={Gtk.Align.CENTER} spacing={8}>
-                <label class="network-section-icon" label="󰂯" />
-                <box orientation={Gtk.Orientation.VERTICAL} hexpand>
-                  <label class="network-section-title" label="Bluetooth" halign={Gtk.Align.START} />
-                  <label class="network-section-subtitle" label={btStatusText} halign={Gtk.Align.START} />
-                </box>
-                <button 
-                  class={createComputed(() => btEnabled() === true ? "popover-toggle-btn active" : "popover-toggle-btn")}
-                  onClicked={() => {
-                    if (bt.adapter) {
-                      bt.adapter.powered = !bt.adapter.powered
-                    }
-                  }}
-                >
-                  <label label={createComputed(() => btEnabled() ? "ON" : "OFF")} />
-                </button>
-              </box>
-
-              <button 
-                class="network-settings-btn"
-                onClicked={() => execAsync("kitty -e bluetoothctl").catch(console.error)}
-              >
-                <box spacing={6} halign={Gtk.Align.CENTER}>
-                  <label label="󰂯" class="settings-btn-icon" />
-                  <label label="Bluetooth Settings" class="settings-btn-text" />
                 </box>
               </button>
             </box>
