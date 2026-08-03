@@ -1,10 +1,9 @@
 import { Gtk } from "ags/gtk4"
 import Hyprland from "gi://AstalHyprland"
-import { createBinding, createComputed } from "ags"
+import { createBinding, createComputed, createState } from "ags"
 import { execAsync } from "ags/process"
 
-export default function Workspaces() {
-  const hypr = Hyprland.get_default()
+function HyprlandWorkspaces({ hypr }: { hypr: any }) {
   const focusedWorkspace = createBinding(hypr, "focusedWorkspace")
   const workspaces = createBinding(hypr, "workspaces")
   
@@ -18,7 +17,7 @@ export default function Workspaces() {
           const list = workspaces()
           
           const isActive = focused && focused.id === id
-          const isOccupied = list ? list.some(ws => ws.id === id) : false
+          const isOccupied = list ? list.some((ws: any) => ws.id === id) : false
           
           if (isActive) return "workspace-btn active"
           if (isOccupied) return "workspace-btn occupied"
@@ -40,4 +39,41 @@ export default function Workspaces() {
       })}
     </box>
   )
+}
+
+function NiriWorkspaces() {
+  const ids = [1, 2, 3, 4, 5, 6, 7]
+  const [activeWs, setActiveWs] = createState(1)
+  
+  return (
+    <box class="workspaces">
+      {ids.map(id => {
+        const className = createComputed(() => {
+          return activeWs() === id ? "workspace-btn active" : "workspace-btn occupied"
+        })
+        
+        return (
+          <button
+            class={className}
+            onClicked={() => {
+              setActiveWs(id)
+              execAsync(`niri msg action focus-workspace ${id}`).catch(err => {
+                console.error(`Failed to switch Niri workspace ${id}:`, err)
+              })
+            }}
+          >
+            <box class="workspace-dot" />
+          </button>
+        )
+      })}
+    </box>
+  )
+}
+
+export default function Workspaces() {
+  const hypr = Hyprland.get_default()
+  if (hypr) {
+    return <HyprlandWorkspaces hypr={hypr} />
+  }
+  return <NiriWorkspaces />
 }

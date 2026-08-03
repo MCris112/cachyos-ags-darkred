@@ -16,18 +16,20 @@ const hypr = Hyprland.get_default()
 
 // Global reactive state to track fullscreen status across all monitors
 const [isFullscreenState, setIsFullscreenState] = createState(
-  hypr.focused_client ? !!hypr.focused_client.fullscreen : false
+  hypr && hypr.focused_client ? !!hypr.focused_client.fullscreen : false
 )
 
 // Direct connection to Hyprland IPC event socket for reliable updates
-hypr.connect("event", (self, name, val) => {
-  if (name === "fullscreen") {
-    setIsFullscreenState(val === "1")
-  } else if (name === "activewindow" || name === "activewindowv2") {
-    const client = hypr.focused_client
-    setIsFullscreenState(client ? !!client.fullscreen : false)
-  }
-})
+if (hypr) {
+  hypr.connect("event", (self, name, val) => {
+    if (name === "fullscreen") {
+      setIsFullscreenState(val === "1")
+    } else if (name === "activewindow" || name === "activewindowv2") {
+      const client = hypr.focused_client
+      setIsFullscreenState(client ? !!client.fullscreen : false)
+    }
+  })
+}
 
 export default function Bar(
   gdkmonitor: Gdk.Monitor,

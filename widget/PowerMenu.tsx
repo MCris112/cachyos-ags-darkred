@@ -140,7 +140,9 @@ export function PowerMenuWindow() {
             if (win) win.visible = false
             execAsync('hyprctl dispatch "hl.dsp.exit()"').catch(() => {
               execAsync("hyprctl dispatch exit").catch(() => {
-                execAsync("killall Hyprland").catch(console.error)
+                execAsync("niri msg action quit").catch(() => {
+                  execAsync("killall Hyprland || killall niri").catch(console.error)
+                })
               })
             })
           }}

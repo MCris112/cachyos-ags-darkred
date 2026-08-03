@@ -1,8 +1,7 @@
 import Hyprland from "gi://AstalHyprland"
 import { createBinding, createComputed } from "ags"
 
-export default function ClientTitle() {
-  const hypr = Hyprland.get_default()
+function HyprlandClientTitle({ hypr }: { hypr: any }) {
   const focusedClient = createBinding(hypr, "focusedClient")
   
   const title = createComputed(() => {
@@ -16,6 +15,20 @@ export default function ClientTitle() {
     <label
       class="client-title"
       label={title}
+    />
+  )
+}
+
+export default function ClientTitle() {
+  const hypr = Hyprland.get_default()
+  if (hypr) {
+    return <HyprlandClientTitle hypr={hypr} />
+  }
+
+  return (
+    <label
+      class="client-title"
+      label="Niri Desktop"
     />
   )
 }
